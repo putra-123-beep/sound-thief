@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound Thief — steal the word that sounds the same</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="stage">
+  <header id="topbar">
+    <div id="brand">🕵️ SOUND THIEF</div>
+    <div id="topstats">
+      <span class="stat">SCORE <b id="score">0</b></span>
+      <span class="stat">STOLEN <b id="stolen">0/10</b></span>
+      <span class="stat">HEARTS <b id="hearts">♥♥♥</b></span>
+      <span class="stat">TIME <b id="time">1:30</b></span>
+    </div>
+  </header>
+
+  <div id="timerbar"><div id="timerfill"></div></div>
+
+  <!-- TITLE SCREEN -->
+  <section id="screen-title" class="screen">
+    <div class="title-left">
+      <h1>SOUND<br>THIEF</h1>
+      <p class="tagline">Same sound. Different spelling.<br><b>Steal the twin word.</b></p>
+      <p class="best">BEST SCORE: <b id="best">0</b></p>
+      <button id="btn-start" class="bigbtn">▶ &nbsp;START THE HEIST</button>
+      <p class="hint">Keyboard: type your answer, <b>Enter</b> to steal it · <b>L</b> lockpick · <b>P</b> pause</p>
+    </div>
+    <div class="title-right" id="howto">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li><b>THE SOUND:</b> a word is shown, e.g. <span class="ex">FLOWER</span> 🌸</li>
+        <li><b>THE CLUE:</b> read what its sound-twin means — <i>“white powder for baking”</i>.</li>
+        <li><b>THE STEAL:</b> type the twin word — <span class="ex">FLOUR</span> — and press <b>Enter</b>.</li>
+        <li>Same sound, different spelling. That is the whole trick — and the whole game.</li>
+      </ol>
+      <ul class="rules">
+        <li>🗝️ <b>Lockpicks ×3</b> — reveal one more letter (<b>L</b> key).</li>
+        <li>🔥 <b>Echo streak ×2</b> — 3 correct steals in a row doubles every score.</li>
+        <li>🤫 <b>Silent heists</b> (rounds 4 &amp; 8) — the sound word is hidden; clue only. Worth +150.</li>
+        <li>💔 Wrong answer loses a heart. 3 hearts, 10 rounds, 90 seconds.</li>
+        <li>⏱️ Fast steals (under 6 s) earn +25 bonus.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PLAY SCREEN -->
+  <section id="screen-play" class="screen hidden">
+    <div id="play-grid">
+      <div class="panel" id="sound-panel">
+        <div class="label">🔊 THE SOUND</div>
+        <div id="show-word">FLOWER</div>
+        <div id="show-note">the word you hear</div>
+        <div id="round-label">ROUND 1 / 10</div>
+      </div>
+      <div class="panel" id="clue-panel">
+        <div class="label">🕵️ THE CLUE — STEAL THE WORD THAT MEANS…</div>
+        <div id="clue">white powder for baking bread</div>
+        <div id="blanks">F _ _ _ _</div>
+        <input id="answer" type="text" autocomplete="off" autocapitalize="characters"
+               spellcheck="false" maxlength="16" placeholder="TYPE THE TWIN WORD">
+        <div id="answer-row">
+          <button id="btn-steal" class="bigbtn small">STEAL IT ⏎</button>
+          <button id="btn-lockpick" class="lockbtn">🗝️ LOCKPICK (<span id="picks">3</span>) [L]</button>
+        </div>
+        <div id="feedback" class="hidden"></div>
+      </div>
+      <div class="panel" id="side-panel">
+        <div class="label">🔥 STREAK</div>
+        <div id="streak">—</div>
+        <div class="label">🏆 THE VAULT — STOLEN WORDS</div>
+        <div id="vault">—</div>
+        <div class="label">CONTROLS</div>
+        <div class="controls">Enter steal · L lockpick<br>P pause · click buttons work too</div>
+      </div>
+    </div>
+    <div id="pause-overlay" class="hidden">
+      <div class="pause-box"><h2>⏸ PAUSED</h2><p>Press <b>P</b> or click to keep stealing.</p>
+      <button id="btn-resume" class="bigbtn small">RESUME</button></div>
+    </div>
+  </section>
+
+  <!-- END SCREEN -->
+  <section id="screen-over" class="screen hidden">
+    <div class="end-box">
+      <h1 id="end-title">HEIST COMPLETE</h1>
+      <p id="end-rank">🏆 RANK: MASTER THIEF</p>
+      <div id="end-stats"></div>
+      <div id="end-words"></div>
+      <button id="btn-again" class="bigbtn">↻ &nbsp;STEAL AGAIN</button>
+      <p class="hint">Same 10 words? No — a fresh deck every game.</p>
+    </div>
+  </section>
+
+  <footer id="bottombar">SOUND THIEF · a homophone heist · no two words sound alike and spell alike — that is the point</footer>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
